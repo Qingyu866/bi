@@ -1,0 +1,19 @@
+package com.efficiency.mapper;
+
+import com.baomidou.mybatisplus.core.mapper.BaseMapper;
+import com.efficiency.entity.ChatMessage;
+import org.apache.ibatis.annotations.Mapper;
+import org.apache.ibatis.annotations.Param;
+import org.apache.ibatis.annotations.Select;
+
+import java.util.List;
+
+@Mapper
+public interface ChatMessageMapper extends BaseMapper<ChatMessage> {
+
+    @Select("SELECT * FROM chat_message WHERE user_id = #{userId} ORDER BY created_at ASC LIMIT #{limit}")
+    List<ChatMessage> selectRecentByUserId(@Param("userId") String userId, @Param("limit") int limit);
+
+    @Select("SELECT * FROM chat_message WHERE user_id = #{userId} ORDER BY created_at ASC")
+    List<ChatMessage> selectAllByUserId(@Param("userId") String userId);
+}

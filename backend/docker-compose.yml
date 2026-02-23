@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: efficiency-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root123456
+      MYSQL_DATABASE: efficiency
+      MYSQL_USER: efficiency_user
+      MYSQL_PASSWORD: efficiency123456
+    ports:
+      - "3307:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+      - ./src/main/resources/db/init.sql:/docker-entrypoint-initdb.d/init.sql
+    command: --default-authentication-plugin=mysql_native_password --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    networks:
+      - efficiency-network
+
+  redis:
+    image: redis:7.2-alpine
+    container_name: efficiency-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    networks:
+      - efficiency-network
+
+volumes:
+  mysql_data:
+  redis_data:
+
+networks:
+  efficiency-network:
+    driver: bridge
